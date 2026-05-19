@@ -1,0 +1,679 @@
+.page,
+.hero,
+.approachSection,
+.programSection,
+.mentorSection,
+.testimonialSection,
+.faqSection,
+.ctaSection {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.page {
+  padding-bottom: 40px;
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.primaryButton,
+.secondaryButton,
+.lightButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 16px;
+  font-weight: 700;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.primaryButton {
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-primary), #1258c6);
+  box-shadow: 0 18px 30px rgba(21, 102, 227, 0.24);
+}
+
+.secondaryButton {
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.lightButton {
+  background: #fff;
+  color: var(--color-primary);
+}
+
+.primaryButton:hover,
+.secondaryButton:hover,
+.lightButton:hover {
+  transform: translateY(-1px);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+  gap: 56px;
+  align-items: center;
+  padding: 72px 0 56px;
+}
+
+.heroCopy {
+  display: grid;
+  gap: 24px;
+}
+
+.kicker,
+.sectionTag,
+.scienceTag,
+.ctaEyebrow {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.kicker {
+  color: #8a5400;
+  background: #ffe29f;
+}
+
+.heroCopy h1 {
+  max-width: 12ch;
+  font-size: clamp(3.6rem, 8vw, 5.8rem);
+  line-height: 0.96;
+  letter-spacing: -0.07em;
+}
+
+.heroCopy h1 span {
+  color: var(--color-primary);
+}
+
+.heroCopy p,
+.sectionHeading p,
+.mentorCopy > p,
+.ctaPanel p {
+  max-width: 62ch;
+  font-size: 1.06rem;
+  line-height: 1.8;
+  color: var(--color-muted);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  padding-top: 18px;
+}
+
+.metrics div {
+  display: grid;
+  gap: 6px;
+  padding: 24px 18px;
+  border: 1px solid rgba(21, 102, 227, 0.1);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 10px 30px rgba(18, 36, 69, 0.04);
+}
+
+.metrics strong {
+  font-size: 2.2rem;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: var(--color-primary);
+}
+
+.metrics span {
+  color: var(--color-muted);
+}
+
+.heroVisual {
+  position: relative;
+  min-height: 620px;
+}
+
+.heroImageCard,
+.mentorVisual {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  box-shadow: var(--shadow-elevated);
+}
+
+.heroImageCard {
+  height: 100%;
+  min-height: 620px;
+}
+
+.heroImageCard img,
+.mentorVisual img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.visualBadge {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+  max-width: 260px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(18, 36, 69, 0.92), rgba(21, 102, 227, 0.88));
+  box-shadow: 0 18px 32px rgba(18, 36, 69, 0.24);
+}
+
+.visualBadge strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.visualBadge p,
+.floatingCard p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.floatingCard {
+  position: absolute;
+  left: -42px;
+  bottom: 36px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: 22px;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(18, 36, 69, 0.94), rgba(21, 102, 227, 0.88));
+  box-shadow: 0 24px 40px rgba(18, 36, 69, 0.16);
+}
+
+.floatingCard strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.avatarGroup {
+  display: flex;
+  align-items: center;
+}
+
+.avatarGroup span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-right: -10px;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #0e2f63, #4c88e9);
+}
+
+.approachSection,
+.programSection,
+.testimonialSection,
+.faqSection {
+  padding: 100px 0;
+}
+
+.approachSection {
+  margin-top: 28px;
+  border-radius: 48px;
+  background: #edf4ff;
+}
+
+.sectionHeading {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sectionHeading h2,
+.mentorCopy h2,
+.ctaPanel h2 {
+  font-size: clamp(2.3rem, 5vw, 4.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+}
+
+.sectionTag,
+.scienceTag {
+  color: var(--color-primary);
+  background: rgba(21, 102, 227, 0.1);
+}
+
+.approachGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 54px;
+}
+
+.infoCard,
+.testimonialCard,
+.faqItem {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(21, 102, 227, 0.1);
+  box-shadow: 0 12px 30px rgba(18, 36, 69, 0.05);
+}
+
+.infoCard {
+  display: grid;
+  gap: 18px;
+  padding: 28px;
+  border-radius: 28px;
+}
+
+.iconBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  font-weight: 800;
+  color: var(--color-primary);
+  background: rgba(21, 102, 227, 0.12);
+}
+
+.infoCard h3 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+}
+
+.infoCard p,
+.sciencePanel p,
+.scienceItem p,
+.testimonialCard span,
+.faqItem p,
+.mentorPeople span {
+  color: var(--color-muted);
+  line-height: 1.8;
+}
+
+.sciencePanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 36px;
+  margin-top: 28px;
+  padding: 38px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(21, 102, 227, 0.1);
+}
+
+.sciencePanel h3 {
+  margin: 18px 0 14px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+}
+
+.scienceList {
+  display: grid;
+  gap: 18px;
+}
+
+.scienceItem {
+  display: grid;
+  grid-template-columns: 12px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(21, 102, 227, 0.08);
+}
+
+.scienceItem:last-child {
+  border-bottom: 0;
+}
+
+.scienceItem span {
+  width: 12px;
+  height: 12px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: var(--color-primary);
+}
+
+.programStack {
+  display: grid;
+  gap: 34px;
+  margin-top: 56px;
+}
+
+.programCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+  gap: 38px;
+  align-items: center;
+  padding: 36px;
+  border-radius: 36px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(21, 102, 227, 0.1);
+  box-shadow: var(--shadow-soft);
+}
+
+.programCopy {
+  display: grid;
+  gap: 22px;
+}
+
+.programCopy h3 {
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+}
+
+.programCopy > p,
+.objectiveBox p {
+  color: var(--color-muted);
+  line-height: 1.8;
+}
+
+.programLabel {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: rgba(21, 102, 227, 0.1);
+}
+
+.metaList,
+.trackGrid {
+  display: grid;
+  gap: 14px;
+}
+
+.metaList {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.metaList span,
+.trackItem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.metaList span {
+  color: var(--color-primary);
+  background: rgba(21, 102, 227, 0.07);
+}
+
+.trackGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.trackItem {
+  background: #edf4ff;
+}
+
+.objectiveBox {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  border-left: 4px solid var(--color-primary);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(21, 102, 227, 0.1);
+  box-shadow: 0 12px 30px rgba(18, 36, 69, 0.05);
+}
+
+.programVisual {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: 32px;
+  box-shadow: var(--shadow-elevated);
+}
+
+.programVisual img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mentorSection {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+  gap: 38px;
+  align-items: center;
+  margin-top: 24px;
+  margin-bottom: 24px;
+  padding: 36px;
+  border-radius: 36px;
+  background: #edf4ff;
+  box-shadow: var(--shadow-soft);
+}
+
+.mentorVisual {
+  min-height: 420px;
+}
+
+.mentorCopy {
+  display: grid;
+  gap: 20px;
+}
+
+.mentorList {
+  display: grid;
+  gap: 14px;
+  padding-left: 22px;
+}
+
+.mentorList li {
+  line-height: 1.8;
+}
+
+.mentorPeople {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 10px;
+}
+
+.mentorPeople strong,
+.testimonialCard strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.testimonialGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 52px;
+}
+
+.testimonialCard {
+  display: grid;
+  gap: 24px;
+  padding: 28px;
+  border-radius: 28px;
+}
+
+.testimonialCard p {
+  font-size: 1.02rem;
+  line-height: 1.9;
+}
+
+.faqSection {
+  max-width: 860px;
+}
+
+.faqList {
+  display: grid;
+  gap: 16px;
+  margin-top: 44px;
+}
+
+.faqItem {
+  padding: 26px 28px;
+  border-radius: 24px;
+}
+
+.faqItem summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.faqItem summary::-webkit-details-marker {
+  display: none;
+}
+
+.faqItem p {
+  margin-top: 14px;
+}
+
+.ctaSection {
+  padding: 24px 0 72px;
+}
+
+.ctaPanel {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: 72px 24px;
+  border-radius: 40px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #1566e3 0%, #0e4cb0 100%);
+  box-shadow: 0 28px 60px rgba(21, 102, 227, 0.26);
+}
+
+.ctaEyebrow {
+  color: #d8e7ff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 1100px) {
+  .hero,
+  .programCard,
+  .mentorSection,
+  .sciencePanel {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 42px;
+  }
+
+  .heroVisual,
+  .heroImageCard {
+    min-height: 520px;
+  }
+
+  .floatingCard {
+    left: 24px;
+  }
+
+  .metrics,
+  .metaList,
+  .testimonialGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .page,
+  .hero,
+  .approachSection,
+  .programSection,
+  .mentorSection,
+  .testimonialSection,
+  .faqSection,
+  .ctaSection {
+    width: min(100% - 32px, 1180px);
+  }
+
+  .heroActions,
+  .metrics,
+  .approachGrid,
+  .trackGrid,
+  .metaList,
+  .mentorPeople,
+  .testimonialGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroActions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .primaryButton,
+  .secondaryButton,
+  .lightButton {
+    width: 100%;
+  }
+
+  .heroCopy h1 {
+    max-width: none;
+    font-size: clamp(2.9rem, 12vw, 4.3rem);
+  }
+
+  .heroVisual,
+  .heroImageCard,
+  .programVisual,
+  .mentorVisual {
+    min-height: 360px;
+  }
+
+  .floatingCard {
+    position: static;
+    margin-top: 18px;
+  }
+
+  .approachSection,
+  .programCard,
+  .mentorSection,
+  .sciencePanel,
+  .ctaPanel {
+    padding: 28px 22px;
+  }
+
+  .visualBadge {
+    position: static;
+    margin: 18px;
+    max-width: none;
+  }
+}

@@ -1,0 +1,303 @@
+.page,
+.hero,
+.section {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.page {
+  padding-bottom: 48px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.98fr) minmax(320px, 1.02fr);
+  gap: 38px;
+  align-items: center;
+  padding: 72px 0 48px;
+}
+
+.heroCopy {
+  display: grid;
+  gap: 22px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: rgba(21, 102, 227, 0.1);
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 7vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.07em;
+}
+
+.hero p,
+.sectionLead,
+.contactCard p,
+.offerCard p,
+.programCard p,
+.faq p {
+  color: var(--color-muted);
+  line-height: 1.8;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 16px;
+  font-weight: 700;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.primaryButton {
+  color: #fff;
+  background: linear-gradient(135deg, #1566e3 0%, #1258c6 100%);
+  box-shadow: 0 18px 30px rgba(21, 102, 227, 0.24);
+}
+
+.secondaryButton {
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.visualCard {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: 32px;
+  border: 1px solid rgba(21, 102, 227, 0.1);
+  box-shadow: var(--shadow-elevated);
+}
+
+.visualCard img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.visualOverlay {
+  position: absolute;
+  inset: auto 22px 22px auto;
+  max-width: 280px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(18, 36, 69, 0.92), rgba(21, 102, 227, 0.88));
+  box-shadow: 0 18px 32px rgba(18, 36, 69, 0.24);
+}
+
+.visualOverlay strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.section {
+  padding: 34px 0 72px;
+}
+
+.subsection {
+  display: grid;
+  gap: 18px;
+}
+
+.subsection + .subsection {
+  margin-top: 36px;
+}
+
+.subsectionTitle {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.sectionHeader {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+  margin-bottom: 34px;
+}
+
+.sectionHeader h2 {
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+}
+
+.gridThree,
+.gridTwo {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+.gridThree {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.gridTwo {
+  grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+}
+
+.offerCard,
+.programCard,
+.contactCard,
+.faq {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 16px;
+  padding: 28px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(21, 102, 227, 0.1);
+  box-shadow: 0 12px 30px rgba(18, 36, 69, 0.05);
+}
+
+.offerCard h3,
+.programCard h3,
+.contactCard h3,
+.faq h3 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.contactCard h3 {
+  font-size: clamp(1.2rem, 2.2vw, 1.95rem);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.pillList,
+.detailList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pillList span,
+.detailList span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 14px;
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+}
+
+.pillList span {
+  color: var(--color-primary);
+  background: rgba(21, 102, 227, 0.08);
+}
+
+.detailList span {
+  background: #edf4ff;
+}
+
+.programCard img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 22px;
+  object-fit: cover;
+}
+
+.ctaPanel {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  padding: 36px;
+  border-radius: 32px;
+  color: #fff;
+  background: linear-gradient(135deg, #1566e3 0%, #0e4cb0 100%);
+  box-shadow: 0 28px 60px rgba(21, 102, 227, 0.22);
+}
+
+.ctaPanel h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+}
+
+.ctaPanel p {
+  max-width: 54ch;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.inlineAction {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: rgba(21, 102, 227, 0.1);
+  margin-top: auto;
+}
+
+.contactCard {
+  min-height: 272px;
+}
+
+@media (max-width: 960px) {
+  .hero,
+  .gridThree,
+  .gridTwo {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .page,
+  .hero,
+  .section {
+    width: min(100% - 32px, 1180px);
+  }
+
+  .heroActions {
+    flex-direction: column;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+  }
+
+  .visualCard {
+    min-height: 320px;
+  }
+
+  .ctaPanel {
+    padding: 28px 22px;
+  }
+}
