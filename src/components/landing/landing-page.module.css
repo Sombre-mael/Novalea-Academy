@@ -1,8 +1,8 @@
 .page,
-.hero,
 .approachSection,
 .programSection,
 .mentorSection,
+.teamSection,
 .testimonialSection,
 .faqSection,
 .ctaSection {
@@ -14,38 +14,61 @@
   padding-bottom: 40px;
 }
 
-.heroActions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
 .primaryButton,
 .secondaryButton,
 .lightButton {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
   min-height: 50px;
   padding: 0 22px;
-  border-radius: 16px;
-  font-weight: 700;
+  border-radius: 14px;
+  font-weight: 800;
   transition:
-    transform 160ms ease,
-    box-shadow 160ms ease,
-    background 160ms ease,
-    color 160ms ease;
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.primaryButton::after,
+.secondaryButton::after,
+.lightButton::after {
+  content: "";
+  position: absolute;
+  inset: -70% -35%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.48) 48%,
+    transparent 64%
+  );
+  transform: translateX(-120%) rotate(10deg);
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .primaryButton {
   color: #fff;
-  background: linear-gradient(135deg, var(--color-primary), #1258c6);
-  box-shadow: 0 18px 30px rgba(21, 102, 227, 0.24);
+  background: linear-gradient(135deg, var(--color-primary), #1058c8);
+  box-shadow: 0 18px 34px rgba(21, 102, 227, 0.28);
 }
 
 .secondaryButton {
   border: 1px solid var(--color-border);
-  background: rgba(255, 255, 255, 0.86);
+  color: var(--color-ink);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+}
+
+.hero .secondaryButton {
+  border-color: rgba(255, 255, 255, 0.42);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
 }
 
 .lightButton {
@@ -56,26 +79,75 @@
 .primaryButton:hover,
 .secondaryButton:hover,
 .lightButton:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+}
+
+.primaryButton:hover::after,
+.secondaryButton:hover::after,
+.lightButton:hover::after {
+  transform: translateX(120%) rotate(10deg);
 }
 
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
-  gap: 56px;
-  align-items: center;
-  padding: 72px 0 56px;
+  position: relative;
+  width: min(1440px, calc(100% - 32px));
+  min-height: 760px;
+  margin: 18px auto 0;
+  overflow: hidden;
+  border-radius: 34px;
+  isolation: isolate;
+  box-shadow: var(--shadow-elevated);
 }
 
-.heroCopy {
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  z-index: 3;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 24px;
+  opacity: 0.48;
+  pointer-events: none;
+  animation: heroFramePulse 5.5s ease-in-out infinite;
+}
+
+.heroBackground {
+  object-fit: cover;
+}
+
+.heroShade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(7, 20, 45, 0.88) 0%, rgba(7, 20, 45, 0.58) 48%, rgba(7, 20, 45, 0.28) 100%),
+    linear-gradient(0deg, rgba(7, 20, 45, 0.42), rgba(7, 20, 45, 0.08));
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
   display: grid;
-  gap: 24px;
+  grid-template-columns: minmax(0, 0.96fr) minmax(280px, 0.44fr);
+  gap: 32px;
+  align-items: end;
+  min-height: 760px;
+  padding: 72px;
+}
+
+.heroContent {
+  display: grid;
+  gap: 22px;
+  align-self: center;
+  max-width: 760px;
+  color: #fff;
 }
 
 .kicker,
 .sectionTag,
 .scienceTag,
-.ctaEyebrow {
+.ctaEyebrow,
+.programLabel {
   display: inline-flex;
   align-items: center;
   width: fit-content;
@@ -83,185 +155,118 @@
   padding: 0 14px;
   border-radius: 999px;
   font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: 800;
+  letter-spacing: 0;
 }
 
 .kicker {
-  color: #8a5400;
-  background: #ffe29f;
+  color: #08336f;
+  background: #dceaff;
 }
 
-.heroCopy h1 {
-  max-width: 12ch;
-  font-size: clamp(3.6rem, 8vw, 5.8rem);
-  line-height: 0.96;
-  letter-spacing: -0.07em;
+.heroContent h1 {
+  max-width: 10ch;
+  font-size: clamp(4.5rem, 10vw, 8.8rem);
+  line-height: 0.92;
+  letter-spacing: 0;
 }
 
-.heroCopy h1 span {
-  color: var(--color-primary);
+.heroContent p {
+  max-width: 58ch;
+  font-size: clamp(1.05rem, 1.4vw, 1.28rem);
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.9);
 }
 
-.heroCopy p,
-.sectionHeading p,
-.mentorCopy > p,
-.ctaPanel p {
-  max-width: 62ch;
-  font-size: 1.06rem;
-  line-height: 1.8;
-  color: var(--color-muted);
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
 }
 
-.metrics {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-  padding-top: 18px;
-}
-
-.metrics div {
-  display: grid;
-  gap: 6px;
-  padding: 24px 18px;
-  border: 1px solid rgba(21, 102, 227, 0.1);
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: 0 10px 30px rgba(18, 36, 69, 0.04);
-}
-
-.metrics strong {
-  font-size: 2.2rem;
-  line-height: 1;
-  letter-spacing: -0.06em;
-  color: var(--color-primary);
-}
-
-.metrics span {
-  color: var(--color-muted);
-}
-
-.heroVisual {
+.heroPanel {
   position: relative;
-  min-height: 620px;
-}
-
-.heroImageCard,
-.mentorVisual {
-  position: relative;
+  display: grid;
+  gap: 10px;
+  align-self: end;
   overflow: hidden;
-  border-radius: 32px;
-  box-shadow: var(--shadow-elevated);
-}
-
-.heroImageCard {
-  height: 100%;
-  min-height: 620px;
-}
-
-.heroImageCard img,
-.mentorVisual img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.visualBadge {
-  position: absolute;
-  right: 22px;
-  top: 22px;
-  max-width: 260px;
-  padding: 18px 20px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 22px;
   color: #fff;
-  background: linear-gradient(135deg, rgba(18, 36, 69, 0.92), rgba(21, 102, 227, 0.88));
-  box-shadow: 0 18px 32px rgba(18, 36, 69, 0.24);
+  background: rgba(10, 30, 68, 0.42);
+  backdrop-filter: blur(18px);
 }
 
-.visualBadge strong {
-  display: block;
-  margin-bottom: 8px;
-}
-
-.visualBadge p,
-.floatingCard p {
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.floatingCard {
+.heroPanel::before {
+  content: "";
   position: absolute;
-  left: -42px;
-  bottom: 36px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 22px;
-  border-radius: 22px;
-  color: #fff;
-  background: linear-gradient(135deg, rgba(18, 36, 69, 0.94), rgba(21, 102, 227, 0.88));
-  box-shadow: 0 24px 40px rgba(18, 36, 69, 0.16);
-}
-
-.floatingCard strong {
-  display: block;
-  margin-bottom: 4px;
-}
-
-.avatarGroup {
-  display: flex;
-  align-items: center;
-}
-
-.avatarGroup span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin-right: -10px;
-  border: 3px solid #fff;
+  inset: -60% auto auto -15%;
+  width: 180px;
+  height: 180px;
   border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: #fff;
-  background: linear-gradient(135deg, #0e2f63, #4c88e9);
+  background: rgba(255, 255, 255, 0.14);
+  filter: blur(6px);
+}
+
+.heroPanel strong {
+  font-size: 1.25rem;
+}
+
+.heroPanel p {
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.7;
 }
 
 .approachSection,
 .programSection,
 .testimonialSection,
 .faqSection {
-  padding: 100px 0;
+  padding: 96px 0;
 }
 
 .approachSection {
-  margin-top: 28px;
-  border-radius: 48px;
-  background: #edf4ff;
+  width: min(1240px, calc(100% - 48px));
+  padding-right: 30px;
+  padding-left: 30px;
+  border-radius: 38px;
+  background:
+    linear-gradient(135deg, rgba(237, 244, 255, 0.98), rgba(247, 251, 255, 0.94)),
+    repeating-linear-gradient(90deg, rgba(21, 102, 227, 0.04) 0 1px, transparent 1px 84px);
 }
 
 .sectionHeading {
   display: grid;
   justify-items: center;
   gap: 18px;
-  max-width: 760px;
+  max-width: 780px;
   margin: 0 auto;
   text-align: center;
 }
 
 .sectionHeading h2,
 .mentorCopy h2,
+.teamCopy h2,
 .ctaPanel h2 {
-  font-size: clamp(2.3rem, 5vw, 4.1rem);
-  line-height: 1.04;
-  letter-spacing: -0.06em;
+  font-size: clamp(2.45rem, 5vw, 4.6rem);
+  line-height: 1.03;
+  letter-spacing: 0;
+}
+
+.sectionHeading p,
+.mentorCopy > p,
+.teamCopy p,
+.ctaPanel p {
+  max-width: 66ch;
+  font-size: 1.06rem;
+  line-height: 1.8;
+  color: var(--color-muted);
 }
 
 .sectionTag,
-.scienceTag {
+.scienceTag,
+.programLabel {
   color: var(--color-primary);
   background: rgba(21, 102, 227, 0.1);
 }
@@ -269,23 +274,24 @@
 .approachGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 22px;
   margin-top: 54px;
 }
 
 .infoCard,
 .testimonialCard,
 .faqItem {
-  background: rgba(255, 255, 255, 0.9);
   border: 1px solid rgba(21, 102, 227, 0.1);
-  box-shadow: 0 12px 30px rgba(18, 36, 69, 0.05);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 32px rgba(18, 36, 69, 0.06);
 }
 
 .infoCard {
   display: grid;
   gap: 18px;
+  min-height: 268px;
   padding: 28px;
-  border-radius: 28px;
+  border-radius: 24px;
 }
 
 .iconBadge {
@@ -295,15 +301,15 @@
   width: 52px;
   height: 52px;
   border-radius: 18px;
-  font-weight: 800;
+  font-weight: 900;
   color: var(--color-primary);
   background: rgba(21, 102, 227, 0.12);
 }
 
 .infoCard h3 {
-  font-size: clamp(1.8rem, 4vw, 2.4rem);
-  line-height: 1.08;
-  letter-spacing: -0.05em;
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: 0;
 }
 
 .infoCard p,
@@ -318,25 +324,25 @@
 
 .sciencePanel {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 36px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 38px;
   margin-top: 28px;
   padding: 38px;
-  border-radius: 32px;
-  background: rgba(255, 255, 255, 0.84);
   border: 1px solid rgba(21, 102, 227, 0.1);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.88);
 }
 
 .sciencePanel h3 {
   margin: 18px 0 14px;
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(2rem, 4vw, 3.1rem);
   line-height: 1.06;
-  letter-spacing: -0.05em;
+  letter-spacing: 0;
 }
 
 .scienceList {
   display: grid;
-  gap: 18px;
+  gap: 14px;
 }
 
 .scienceItem {
@@ -344,7 +350,7 @@
   grid-template-columns: 12px 1fr;
   gap: 14px;
   align-items: start;
-  padding: 18px 0;
+  padding: 17px 0;
   border-bottom: 1px solid rgba(21, 102, 227, 0.08);
 }
 
@@ -368,13 +374,13 @@
 
 .programCard {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+  grid-template-columns: minmax(0, 1.02fr) minmax(340px, 0.98fr);
   gap: 38px;
   align-items: center;
-  padding: 36px;
-  border-radius: 36px;
-  background: rgba(255, 255, 255, 0.9);
+  padding: 34px;
   border: 1px solid rgba(21, 102, 227, 0.1);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.92);
   box-shadow: var(--shadow-soft);
 }
 
@@ -384,9 +390,9 @@
 }
 
 .programCopy h3 {
-  font-size: clamp(1.8rem, 4vw, 2.7rem);
-  line-height: 1.08;
-  letter-spacing: -0.05em;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.06;
+  letter-spacing: 0;
 }
 
 .programCopy > p,
@@ -395,23 +401,10 @@
   line-height: 1.8;
 }
 
-.programLabel {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  min-height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  background: rgba(21, 102, 227, 0.1);
-}
-
 .metaList,
 .trackGrid {
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 .metaList {
@@ -425,13 +418,13 @@
   justify-content: center;
   min-height: 48px;
   padding: 0 14px;
-  border-radius: 16px;
+  border-radius: 14px;
   text-align: center;
 }
 
 .metaList span {
   color: var(--color-primary);
-  background: rgba(21, 102, 227, 0.07);
+  background: rgba(21, 102, 227, 0.08);
 }
 
 .trackGrid {
@@ -447,47 +440,96 @@
   gap: 12px;
   padding: 22px;
   border-left: 4px solid var(--color-primary);
-  border-radius: 22px;
+  border-radius: 20px;
   background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(21, 102, 227, 0.1);
   box-shadow: 0 12px 30px rgba(18, 36, 69, 0.05);
 }
 
-.programVisual {
+.programVisual,
+.mentorVisual,
+.teamVisual {
   position: relative;
-  min-height: 420px;
+  min-height: 430px;
   overflow: hidden;
-  border-radius: 32px;
+  border-radius: 26px;
   box-shadow: var(--shadow-elevated);
 }
 
-.programVisual img {
+.programVisual::after,
+.mentorVisual::after,
+.teamVisual::after {
+  content: "";
   position: absolute;
   inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  background: linear-gradient(135deg, rgba(21, 102, 227, 0.18), transparent 42%);
+  opacity: 0;
+  transition: opacity 520ms ease;
+  pointer-events: none;
 }
 
-.mentorSection {
+.programVisual img,
+.mentorVisual img,
+.teamVisual img {
+  object-fit: cover;
+  transition:
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.programCard:hover .programVisual img,
+.mentorSection:hover .mentorVisual img,
+.teamSection:hover .teamVisual img {
+  transform: scale(1.045);
+  filter: saturate(1.06);
+}
+
+.programCard:hover .programVisual::after,
+.mentorSection:hover .mentorVisual::after,
+.teamSection:hover .teamVisual::after {
+  opacity: 1;
+}
+
+.infoCard,
+.programCard,
+.testimonialCard,
+.faqItem,
+.ctaPanel {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.infoCard:hover,
+.programCard:hover,
+.testimonialCard:hover,
+.faqItem:hover {
+  transform: translateY(-4px);
+  border-color: rgba(21, 102, 227, 0.2);
+  box-shadow: 0 22px 48px rgba(18, 36, 69, 0.1);
+}
+
+.mentorSection,
+.teamSection {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+  grid-template-columns: minmax(0, 1.02fr) minmax(340px, 0.98fr);
   gap: 38px;
   align-items: center;
   margin-top: 24px;
   margin-bottom: 24px;
-  padding: 36px;
-  border-radius: 36px;
+  padding: 34px;
+  border-radius: 30px;
   background: #edf4ff;
   box-shadow: var(--shadow-soft);
 }
 
-.mentorVisual {
-  min-height: 420px;
+.teamSection {
+  background: #ffffff;
+  border: 1px solid rgba(21, 102, 227, 0.1);
 }
 
-.mentorCopy {
+.mentorCopy,
+.teamCopy {
   display: grid;
   gap: 20px;
 }
@@ -518,15 +560,16 @@
 .testimonialGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 22px;
   margin-top: 52px;
 }
 
 .testimonialCard {
   display: grid;
   gap: 24px;
+  min-height: 260px;
   padding: 28px;
-  border-radius: 28px;
+  border-radius: 24px;
 }
 
 .testimonialCard p {
@@ -535,7 +578,7 @@
 }
 
 .faqSection {
-  max-width: 860px;
+  max-width: 900px;
 }
 
 .faqList {
@@ -546,14 +589,14 @@
 
 .faqItem {
   padding: 26px 28px;
-  border-radius: 24px;
+  border-radius: 22px;
 }
 
 .faqItem summary {
   cursor: pointer;
   list-style: none;
   font-size: 1.08rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .faqItem summary::-webkit-details-marker {
@@ -562,6 +605,7 @@
 
 .faqItem p {
   margin-top: 14px;
+  animation: faqReveal 260ms ease both;
 }
 
 .ctaSection {
@@ -572,12 +616,18 @@
   display: grid;
   justify-items: center;
   gap: 20px;
-  padding: 72px 24px;
-  border-radius: 40px;
+  padding: 76px 24px;
+  border-radius: 32px;
   text-align: center;
   color: #fff;
-  background: linear-gradient(135deg, #1566e3 0%, #0e4cb0 100%);
+  background:
+    linear-gradient(135deg, rgba(21, 102, 227, 0.96) 0%, rgba(14, 76, 176, 0.98) 100%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 14px);
   box-shadow: 0 28px 60px rgba(21, 102, 227, 0.26);
+}
+
+.ctaPanel p {
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .ctaEyebrow {
@@ -585,54 +635,132 @@
   background: rgba(255, 255, 255, 0.12);
 }
 
+@keyframes faqReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panelFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes heroFramePulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.992);
+  }
+  50% {
+    opacity: 0.58;
+    transform: scale(1);
+  }
+}
+
 @media (max-width: 1100px) {
-  .hero,
+  .heroInner,
   .programCard,
   .mentorSection,
+  .teamSection,
   .sciencePanel {
     grid-template-columns: 1fr;
   }
 
-  .hero {
-    padding-top: 42px;
+  .hero,
+  .heroInner {
+    min-height: 680px;
   }
 
-  .heroVisual,
-  .heroImageCard {
-    min-height: 520px;
+  .heroInner {
+    align-items: end;
+    padding: 52px;
   }
 
-  .floatingCard {
-    left: 24px;
-  }
-
-  .metrics,
   .metaList,
   .testimonialGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .programVisual,
+  .mentorVisual,
+  .teamVisual {
+    aspect-ratio: 16 / 10;
+    min-height: 360px;
   }
 }
 
 @media (max-width: 760px) {
   .page,
-  .hero,
   .approachSection,
   .programSection,
   .mentorSection,
+  .teamSection,
   .testimonialSection,
   .faqSection,
   .ctaSection {
     width: min(100% - 32px, 1180px);
   }
 
+  .hero {
+    width: min(100% - 24px, 1180px);
+    min-height: 620px;
+    border-radius: 24px;
+  }
+
+  .heroInner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-content: end;
+    min-height: 620px;
+    padding: 28px 20px;
+  }
+
+  .heroContent h1 {
+    max-width: none;
+    font-size: clamp(3.15rem, 15vw, 4.8rem);
+    line-height: 0.95;
+  }
+
+  .heroContent {
+    gap: 18px;
+  }
+
+  .heroContent p {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .heroPanel {
+    padding: 16px;
+    border-radius: 18px;
+    animation: panelFloat 5.8s ease-in-out infinite;
+  }
+
+  .heroPanel p {
+    font-size: 0.94rem;
+  }
+
   .heroActions,
-  .metrics,
   .approachGrid,
   .trackGrid,
-  .metaList,
   .mentorPeople,
   .testimonialGrid {
     grid-template-columns: 1fr;
+  }
+
+  .metaList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .heroActions {
@@ -646,34 +774,186 @@
     width: 100%;
   }
 
-  .heroCopy h1 {
-    max-width: none;
-    font-size: clamp(2.9rem, 12vw, 4.3rem);
-  }
-
-  .heroVisual,
-  .heroImageCard,
-  .programVisual,
-  .mentorVisual {
-    min-height: 360px;
-  }
-
-  .floatingCard {
-    position: static;
-    margin-top: 18px;
-  }
-
   .approachSection,
   .programCard,
   .mentorSection,
+  .teamSection,
   .sciencePanel,
   .ctaPanel {
-    padding: 28px 22px;
+    padding: 24px 18px;
   }
 
-  .visualBadge {
-    position: static;
-    margin: 18px;
-    max-width: none;
+  .approachSection,
+  .programSection,
+  .testimonialSection,
+  .faqSection {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .sectionHeading {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .sectionHeading h2,
+  .mentorCopy h2,
+  .teamCopy h2,
+  .ctaPanel h2 {
+    font-size: clamp(2.1rem, 11vw, 3.1rem);
+  }
+
+  .programVisual,
+  .mentorVisual,
+  .teamVisual {
+    aspect-ratio: 4 / 3;
+    min-height: 280px;
+    border-radius: 20px;
+  }
+
+  .programCard,
+  .mentorSection,
+  .teamSection {
+    gap: 22px;
+    border-radius: 24px;
+  }
+
+  .metaList span,
+  .trackItem {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 0.94rem;
+  }
+
+  .testimonialCard,
+  .infoCard,
+  .faqItem {
+    min-height: auto;
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  .ctaPanel {
+    justify-items: start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 520px) {
+  .page,
+  .approachSection,
+  .programSection,
+  .mentorSection,
+  .teamSection,
+  .testimonialSection,
+  .faqSection,
+  .ctaSection {
+    width: min(100% - 24px, 1180px);
+  }
+
+  .hero {
+    min-height: 590px;
+    margin-top: 10px;
+    border-radius: 20px;
+  }
+
+  .heroInner {
+    min-height: 590px;
+    padding: 24px 16px;
+  }
+
+  .heroShade {
+    background:
+      linear-gradient(180deg, rgba(7, 20, 45, 0.28) 0%, rgba(7, 20, 45, 0.62) 38%, rgba(7, 20, 45, 0.92) 100%),
+      linear-gradient(90deg, rgba(7, 20, 45, 0.58), rgba(7, 20, 45, 0.16));
+  }
+
+  .heroBackground {
+    object-position: 56% center;
+  }
+
+  .kicker,
+  .sectionTag,
+  .scienceTag,
+  .ctaEyebrow,
+  .programLabel {
+    min-height: 31px;
+    padding: 0 12px;
+    font-size: 0.78rem;
+  }
+
+  .heroContent h1 {
+    font-size: clamp(2.8rem, 16vw, 4rem);
+  }
+
+  .programCopy h3 {
+    font-size: clamp(1.75rem, 9vw, 2.45rem);
+  }
+
+  .programVisual,
+  .mentorVisual,
+  .teamVisual {
+    min-height: 240px;
+  }
+
+  .mentorList {
+    padding-left: 18px;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero {
+    min-height: 560px;
+  }
+
+  .heroInner {
+    min-height: 560px;
+  }
+
+  .heroContent h1 {
+    font-size: 2.7rem;
+  }
+
+  .heroContent p,
+  .sectionHeading p,
+  .mentorCopy > p,
+  .teamCopy p,
+  .ctaPanel p {
+    font-size: 0.96rem;
+  }
+
+  .metaList {
+    grid-template-columns: 1fr;
+  }
+
+  .programVisual,
+  .mentorVisual,
+  .teamVisual {
+    min-height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .programVisual img,
+  .mentorVisual img,
+  .teamVisual img,
+  .primaryButton::after,
+  .secondaryButton::after,
+  .lightButton::after,
+  .infoCard,
+  .programCard,
+  .testimonialCard,
+  .faqItem,
+  .ctaPanel {
+    transition: none;
+  }
+
+  .hero::before,
+  .heroPanel {
+    animation: none;
+  }
+
+  .faqItem p {
+    animation: none;
   }
 }

@@ -1,17 +1,18 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import Link from "next/link";
 
+import { GsapHero } from "@/components/motion/gsap-hero";
+import { Reveal } from "@/components/motion/reveal";
+import { SiteShell } from "@/components/site/site-shell";
 import {
   approachCards,
   faqItems,
-  heroMetrics,
+  media,
   programs,
   sciencePoints,
   siteName,
   testimonials,
 } from "@/data/landing-content";
-
-import { SiteShell } from "@/components/site/site-shell";
 
 import { ProgramCard } from "./program-card";
 import { SectionHeading } from "./section-heading";
@@ -21,137 +22,126 @@ export function LandingPage() {
   return (
     <SiteShell>
       <main className={styles.page}>
-        <section className={styles.hero} id="accueil">
-          <div className={styles.heroCopy}>
-            <span className={styles.kicker}>
-              Admissions ouvertes pour la prochaine cohorte
-            </span>
-            <h1>
-              Le centre d&apos;apprentissage des{" "}
-              <span>compétences de demain</span>
-            </h1>
-            <p>
-              {siteName} forme aux langues, au numérique et à
-              l&apos;entrepreneuriat avec une pédagogie orientée action, mentorat
-              et employabilité.
-            </p>
-            <div className={styles.heroActions}>
-              <Link className={styles.primaryButton} href="/formations">
-                Découvrir nos formations
-              </Link>
-              <Link className={styles.secondaryButton} href="/contact">
-                Prendre rendez-vous
-              </Link>
+        <GsapHero className={styles.hero}>
+          <Image
+            className={styles.heroBackground}
+            src={media.hero.src}
+            alt={media.hero.alt}
+            fill
+            priority
+            sizes="100vw"
+            data-hero-image
+          />
+          <div className={styles.heroShade} aria-hidden="true" />
+
+          <div className={styles.heroInner}>
+            <div className={styles.heroContent}>
+              <span className={styles.kicker} data-hero-item>
+                Admissions ouvertes à Lubumbashi
+              </span>
+              <h1 data-hero-item>{siteName}</h1>
+              <p data-hero-item>
+                Une plateforme congolaise de formation qui aide les jeunes,
+                étudiants et professionnels à maîtriser les langues, le
+                numérique, l&apos;entrepreneuriat et le leadership.
+              </p>
+              <div className={styles.heroActions} data-hero-item>
+                <Link className={styles.primaryButton} href="/formations">
+                  Découvrir nos formations
+                </Link>
+                <Link className={styles.secondaryButton} href="/contact">
+                  Prendre rendez-vous
+                </Link>
+              </div>
             </div>
 
-            <div className={styles.metrics}>
-              {heroMetrics.map((metric) => (
-                <div key={metric.label}>
-                  <strong>{metric.value}</strong>
-                  <span>{metric.label}</span>
-                </div>
-              ))}
+            <div className={styles.heroPanel} data-hero-panel data-hero-parallax>
+              <strong>Former des talents capables d&apos;agir</strong>
+              <p>
+                Ateliers pratiques, mentorat, livrables concrets et suivi
+                humain pour créer des compétences visibles.
+              </p>
             </div>
           </div>
-
-          <div className={styles.heroVisual}>
-            <div className={styles.heroImageCard}>
-              <img
-                src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80"
-                alt="Apprenants en atelier de formation"
-                loading="eager"
-              />
-              <div className={styles.visualBadge}>
-                <strong>Une pédagogie ancrée dans le réel</strong>
-                <p>
-                  Des parcours concrets, ambitieux et pensés pour révéler des
-                  talents d&apos;aujourd&apos;hui et de demain.
-                </p>
-              </div>
-            </div>
-
-            <div className={styles.floatingCard}>
-              <div className={styles.avatarGroup}>
-                <span>C</span>
-                <span>T</span>
-                <span>L</span>
-              </div>
-              <div>
-                <strong>+1000 apprenants</strong>
-                <p>ont déjà rejoint {siteName}</p>
-              </div>
-            </div>
-          </div>
-        </section>
+        </GsapHero>
 
         <section className={styles.approachSection} id="approche">
-          <SectionHeading
-            tag="Notre méthode"
-            title="Apprendre par l'action"
-            description="Une approche pédagogique qui combine pratique, simulation, feedback structuré et progression mesurable."
-          />
+          <Reveal>
+            <SectionHeading
+              tag="Notre méthode"
+              title="Apprendre par l'action"
+              description="Une approche pédagogique qui combine pratique, simulation, feedback structuré et progression mesurable."
+            />
+          </Reveal>
 
           <div className={styles.approachGrid}>
-            {approachCards.map((card) => (
-              <article className={styles.infoCard} key={card.title}>
-                <div className={styles.iconBadge}>{card.icon}</div>
-                <h3>{card.title}</h3>
-                <p>{card.text}</p>
-              </article>
+            {approachCards.map((card, index) => (
+              <Reveal delay={index * 0.08} key={card.title} variant="scale-soft">
+                <article className={styles.infoCard}>
+                  <div className={styles.iconBadge}>{card.icon}</div>
+                  <h3>{card.title}</h3>
+                  <p>{card.text}</p>
+                </article>
+              </Reveal>
             ))}
           </div>
 
-          <div className={styles.sciencePanel}>
-            <div>
-              <span className={styles.scienceTag}>Pédagogie evidence-based</span>
-              <h3>Fondé sur la science de l&apos;apprentissage</h3>
-              <p>
-                Nos parcours exploitent les avancées cognitives récentes pour
-                favoriser la rétention, l&apos;autonomie et la progression rapide.
-              </p>
-              <Link className={styles.primaryButton} href="/formations">
-                Voir notre pédagogie
-              </Link>
-            </div>
+          <Reveal variant="scale-soft">
+            <div className={styles.sciencePanel}>
+              <div>
+                <span className={styles.scienceTag}>
+                  Pédagogie evidence-based
+                </span>
+                <h3>Fondé sur la science de l&apos;apprentissage</h3>
+                <p>
+                  Nos parcours exploitent les avancées cognitives récentes pour
+                  favoriser la rétention, l&apos;autonomie et la progression rapide.
+                </p>
+                <Link className={styles.primaryButton} href="/formations">
+                  Voir notre pédagogie
+                </Link>
+              </div>
 
-            <div className={styles.scienceList}>
-              {sciencePoints.map((point) => (
-                <div className={styles.scienceItem} key={point}>
-                  <span />
-                  <p>{point}</p>
-                </div>
-              ))}
+              <div className={styles.scienceList}>
+                {sciencePoints.map((point) => (
+                  <div className={styles.scienceItem} key={point}>
+                    <span />
+                    <p>{point}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          </Reveal>
         </section>
 
         <section className={styles.programSection} id="formations">
-          <SectionHeading
-            tag="Parcours"
-            title="Nos pôles de formation"
-            description="Des programmes spécialisés, conçus avec des professionnels, pour répondre aux besoins concrets du monde moderne."
-          />
+          <Reveal>
+            <SectionHeading
+              tag="Parcours"
+              title="Nos pôles de formation"
+              description="Des programmes spécialisés, conçus avec des professionnels, pour répondre aux besoins concrets du monde moderne."
+            />
+          </Reveal>
 
           <div className={styles.programStack}>
-            {programs.map((program) => (
-              <ProgramCard key={program.title} program={program} />
+            {programs.map((program, index) => (
+              <ProgramCard key={program.title} program={program} index={index} />
             ))}
           </div>
         </section>
 
         <section className={styles.mentorSection} id="mentorat">
-          <div className={styles.mentorVisual}>
-            <img
-              src="https://images.unsplash.com/photo-1522204523234-8729aa6e3d5f?auto=format&fit=crop&w=1200&q=80"
-              alt="Session de mentorat entre un mentor et un étudiant"
-              loading="lazy"
+          <Reveal className={styles.mentorVisual} variant="image-reveal">
+            <Image
+              src={media.mentorship.src}
+              alt={media.mentorship.alt}
+              fill
+              sizes="(max-width: 900px) 100vw, 50vw"
             />
-          </div>
+          </Reveal>
 
-          <div className={styles.mentorCopy}>
-            <span className={styles.sectionTag}>
-              Accompagnement personnalisé
-            </span>
+          <Reveal className={styles.mentorCopy}>
+            <span className={styles.sectionTag}>Accompagnement personnalisé</span>
             <h2>Mentorat & Coaching</h2>
             <p>
               {siteName} accompagne les jeunes, les étudiants et les
@@ -159,9 +149,7 @@ export function LandingPage() {
               orienté résultats.
             </p>
             <ul className={styles.mentorList}>
-              <li>
-                Mieux s&apos;orienter dans ses études et définir un cap clair.
-              </li>
+              <li>Mieux s&apos;orienter dans ses études et définir un cap clair.</li>
               <li>
                 Développer des compétences utiles et directement mobilisables.
               </li>
@@ -183,64 +171,90 @@ export function LandingPage() {
             <Link className={styles.primaryButton} href="/mentorat">
               Découvrir le mentorat
             </Link>
-          </div>
+          </Reveal>
+        </section>
+
+        <section className={styles.teamSection}>
+          <Reveal className={styles.teamCopy}>
+            <span className={styles.sectionTag}>Une solution congolaise</span>
+            <h2>Des formateurs proches du terrain</h2>
+            <p>
+              Novalea est pensée par des Congolais pour répondre aux besoins de
+              formation, d&apos;employabilité et de transformation locale.
+            </p>
+          </Reveal>
+
+          <Reveal className={styles.teamVisual} variant="image-reveal">
+            <Image
+              src={media.teachingTeam.src}
+              alt={media.teachingTeam.alt}
+              fill
+              sizes="(max-width: 900px) 100vw, 50vw"
+            />
+          </Reveal>
         </section>
 
         <section className={styles.testimonialSection}>
-          <SectionHeading
-            tag="Résultats"
-            title="Ils sont devenus capables"
-            description="Les retours de nos anciens illustrent l'impact d'une formation orientée compétence, confiance et passage à l'action."
-          />
+          <Reveal>
+            <SectionHeading
+              tag="Résultats"
+              title="Ils sont devenus capables"
+              description="Les retours de nos anciens illustrent l'impact d'une formation orientée compétence, confiance et passage à l'action."
+            />
+          </Reveal>
 
           <div className={styles.testimonialGrid}>
-            {testimonials.map((testimonial) => (
-              <article className={styles.testimonialCard} key={testimonial.name}>
-                <p>{`“${testimonial.quote}”`}</p>
-                <div>
-                  <strong>{testimonial.name}</strong>
-                  <span>{testimonial.role}</span>
-                </div>
-              </article>
+            {testimonials.map((testimonial, index) => (
+              <Reveal delay={index * 0.08} key={testimonial.name} variant="scale-soft">
+                <article className={styles.testimonialCard}>
+                  <p>“{testimonial.quote}”</p>
+                  <div>
+                    <strong>{testimonial.name}</strong>
+                    <span>{testimonial.role}</span>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </section>
 
         <section className={styles.faqSection} id="faq">
-          <SectionHeading
-            tag="Informations utiles"
-            title="Questions fréquentes"
-          />
+          <Reveal>
+            <SectionHeading
+              tag="Informations utiles"
+              title="Questions fréquentes"
+            />
+          </Reveal>
 
           <div className={styles.faqList}>
             {faqItems.map((item, index) => (
-              <details
-                className={styles.faqItem}
-                key={item.question}
-                open={index === 1}
-              >
-                <summary>{item.question}</summary>
-                <p>{item.answer}</p>
-              </details>
+              <Reveal delay={index * 0.05} key={item.question}>
+                <details className={styles.faqItem} open={index === 1}>
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              </Reveal>
             ))}
           </div>
         </section>
 
         <section className={styles.ctaSection}>
-          <div className={styles.ctaPanel}>
-            <span className={styles.ctaEyebrow}>Cohorte 2026</span>
-            <h2>
-              {siteName}, ce n&apos;est pas seulement apprendre. C&apos;est
-              devenir capable.
-            </h2>
-            <p>
-              Rejoignez une plateforme de formation moderne, orientée exécution,
-              progression et impact concret.
-            </p>
-            <Link className={styles.lightButton} href="/contact">
-              Rejoindre la prochaine cohorte
-            </Link>
-          </div>
+          <Reveal variant="scale-soft">
+            <div className={styles.ctaPanel}>
+              <span className={styles.ctaEyebrow}>Cohorte 2026</span>
+              <h2>
+                {siteName}, ce n&apos;est pas seulement apprendre. C&apos;est devenir
+                capable.
+              </h2>
+              <p>
+                Rejoignez une plateforme de formation moderne, orientée
+                exécution, progression et impact concret.
+              </p>
+              <Link className={styles.lightButton} href="/contact">
+                Rejoindre la prochaine cohorte
+              </Link>
+            </div>
+          </Reveal>
         </section>
       </main>
     </SiteShell>

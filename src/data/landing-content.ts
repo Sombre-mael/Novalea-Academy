@@ -3,6 +3,11 @@ export type NavItem = {
   label: string;
 };
 
+export type ImageAsset = {
+  src: string;
+  alt: string;
+};
+
 export type FeatureCard = {
   title: string;
   text: string;
@@ -18,7 +23,7 @@ export type Program = {
   meta: string[];
   tracks: string[];
   objective: string;
-  image: string;
+  image: ImageAsset;
   ctaPrimary: string;
   ctaSecondary: string;
 };
@@ -60,6 +65,38 @@ const buildGmailCompose = (subject: string, body: string) =>
 export const siteName = "Novalea Academy";
 export const siteTagline = "Learn. Innovate. Lead.";
 export const logoSrc = "/novalea-logo-cropped.png";
+
+export const media = {
+  hero: {
+    src: "/images/novalea/hero-classroom.png",
+    alt: "Apprenants congolais en atelier pratique chez Novalea Academy",
+  },
+  language: {
+    src: "/images/novalea/language-school.png",
+    alt: "Jeunes apprenants africains en classe de langues",
+  },
+  tech: {
+    src: "/images/novalea/tech-school.png",
+    alt: "Atelier tech avec apprenants congolais sur ordinateur",
+  },
+  entrepreneurship: {
+    src: "/images/novalea/entrepreneurship-school.png",
+    alt: "Jeunes entrepreneurs congolais en séance de pitch",
+  },
+  mentorship: {
+    src: "/images/novalea/mentorship.png",
+    alt: "Séance de mentorat individuelle dans un bureau moderne",
+  },
+  admissions: {
+    src: "/images/novalea/admissions-contact.png",
+    alt: "Accueil admissions de Novalea Academy",
+  },
+  teachingTeam: {
+    src: "/images/novalea/teaching-team.png",
+    alt: "Équipe pédagogique congolaise de Novalea Academy",
+  },
+} satisfies Record<string, ImageAsset>;
+
 export const gmailGeneralHref = buildGmailCompose(
   "Demande d'information - Novalea Academy",
   "Bonjour l'équipe Novalea Academy,\n\nJe vous contacte pour obtenir plus d'informations au sujet de vos programmes.\n\nMon besoin concerne :\n- \n\nMerci.",
@@ -94,8 +131,8 @@ export const approachCards: FeatureCard[] = [
   },
   {
     icon: "03",
-    title: "Stimulant et mémorable",
-    text: "Jeu, feedback, visualisation et répétition active renforcent l'engagement et la rétention à long terme.",
+    title: "Mesurable et mémorable",
+    text: "Le feedback, la répétition active et les livrables réguliers renforcent la confiance, la rétention et l'autonomie.",
   },
 ];
 
@@ -124,8 +161,7 @@ export const programs: Program[] = [
     ],
     objective:
       "Permettre à chaque apprenant de communiquer avec assurance, nuance et naturel dans les contextes qui comptent vraiment.",
-    image:
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80",
+    image: media.language,
     ctaPrimary: "Découvrir le programme",
     ctaSecondary: "Évaluer mon niveau",
   },
@@ -150,8 +186,7 @@ export const programs: Program[] = [
     ],
     objective:
       "Former des profils capables d'utiliser le numérique comme levier de productivité, d'analyse et d'innovation.",
-    image:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80",
+    image: media.tech,
     ctaPrimary: "Explorer le programme",
     ctaSecondary: "Parler à un conseiller",
   },
@@ -176,8 +211,7 @@ export const programs: Program[] = [
     ],
     objective:
       "Accompagner les porteurs d'initiative dans la transformation d'une idée en projet crédible, pilotable et utile.",
-    image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
+    image: media.entrepreneurship,
     ctaPrimary: "Postuler au programme",
     ctaSecondary: "Recevoir la brochure",
   },
@@ -208,12 +242,12 @@ export const faqItems: FaqItem[] = [
   {
     question: "Comment se déroule l'inscription ?",
     answer:
-      "Vous complétez un formulaire, puis un conseiller planifie un entretien d'orientation afin de confirmer le parcours le plus adapté.",
+      "Vous complétez une demande, puis un conseiller planifie un entretien d'orientation afin de confirmer le parcours le plus adapté.",
   },
   {
     question: "Les formations sont-elles finançables ?",
     answer:
-      "Oui. Selon le programme et votre situation, plusieurs mécanismes de financement peuvent être mobilisés avec accompagnement administratif.",
+      "Selon le programme et votre situation, plusieurs mécanismes de paiement ou de partenariat peuvent être étudiés avec l'équipe.",
   },
   {
     question: "Puis-je suivre les cours à distance ?",

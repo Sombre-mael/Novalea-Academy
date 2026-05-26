@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { ContentPage } from "@/components/content/content-page";
-import { programs } from "@/data/landing-content";
+import { media, programs } from "@/data/landing-content";
 
 export const metadata: Metadata = {
   title: "Formations",
@@ -15,7 +15,7 @@ export default function FormationsPage() {
       eyebrow="Formations"
       title="Des parcours conçus pour créer de vraies capacités"
       description="Chaque parcours Novalea Academy est pensé comme une montée en compétence structurée, pratique et immédiatement mobilisable."
-      image="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1200&q=80"
+      image={media.hero}
       overlayTitle="3 écoles, une même exigence"
       overlayText="Un socle méthodologique commun, puis des spécialisations adaptées à vos ambitions."
       primaryCta={{ href: "/contact", label: "Demander une orientation" }}

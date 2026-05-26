@@ -1,14 +1,15 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { Reveal } from "@/components/motion/reveal";
+import { SiteShell } from "@/components/site/site-shell";
 import type {
   ContactChannel,
+  ImageAsset,
   Program,
   RequestCard,
 } from "@/data/landing-content";
-
-import { SiteShell } from "@/components/site/site-shell";
 
 import styles from "./content-page.module.css";
 
@@ -19,10 +20,7 @@ type ActionLinkProps = {
 };
 
 function ActionLink({ href, className, children }: ActionLinkProps) {
-  const isExternal =
-    href.startsWith("mailto:") ||
-    href.startsWith("tel:") ||
-    href.startsWith("https://");
+  const isExternal = href.startsWith("tel:") || href.startsWith("https://");
 
   if (isExternal) {
     return (
@@ -48,7 +46,7 @@ type ContentPageProps = {
   eyebrow: string;
   title: string;
   description: string;
-  image: string;
+  image: ImageAsset;
   overlayTitle: string;
   overlayText: string;
   primaryCta: {
@@ -89,7 +87,7 @@ export function ContentPage({
     <SiteShell>
       <main className={styles.page}>
         <section className={styles.hero}>
-          <div className={styles.heroCopy}>
+          <Reveal className={styles.heroCopy}>
             <span className={styles.eyebrow}>{eyebrow}</span>
             <h1>{title}</h1>
             <p>{description}</p>
@@ -106,36 +104,44 @@ export function ContentPage({
                 </ActionLink>
               ) : null}
             </div>
-          </div>
+          </Reveal>
 
-          <div className={styles.visualCard}>
-            <img src={image} alt={title} loading="eager" />
+          <Reveal className={styles.visualCard} variant="image-reveal">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              priority
+              sizes="(max-width: 900px) 100vw, 50vw"
+            />
             <div className={styles.visualOverlay}>
               <strong>{overlayTitle}</strong>
               <p>{overlayText}</p>
             </div>
-          </div>
+          </Reveal>
         </section>
 
         <section className={styles.section}>
-          <div className={styles.sectionHeader}>
+          <Reveal className={styles.sectionHeader}>
             <span className={styles.eyebrow}>Vue d&apos;ensemble</span>
             <h2>{sectionTitle}</h2>
             <p className={styles.sectionLead}>{sectionLead}</p>
-          </div>
+          </Reveal>
 
           {cards ? (
             <div className={styles.subsection}>
               <h3 className={styles.subsectionTitle}>Demandes fréquentes</h3>
               <div className={styles.gridThree}>
-                {cards.map((card) => (
-                  <article className={styles.offerCard} key={card.title}>
-                    <h3>{card.title}</h3>
-                    <p>{card.text}</p>
-                    <ActionLink className={styles.inlineAction} href={card.href}>
-                      {card.actionLabel}
-                    </ActionLink>
-                  </article>
+                {cards.map((card, index) => (
+                  <Reveal delay={index * 0.06} key={card.title} variant="scale-soft">
+                    <article className={styles.offerCard}>
+                      <h3>{card.title}</h3>
+                      <p>{card.text}</p>
+                      <ActionLink className={styles.inlineAction} href={card.href}>
+                        {card.actionLabel}
+                      </ActionLink>
+                    </article>
+                  </Reveal>
                 ))}
               </div>
             </div>
@@ -143,23 +149,32 @@ export function ContentPage({
 
           {programs ? (
             <div className={styles.gridTwo}>
-              {programs.map((program) => (
-                <article className={styles.programCard} key={program.slug}>
-                  <img src={program.image} alt={program.title} loading="lazy" />
-                  <span className={styles.eyebrow}>{program.label}</span>
-                  <h3>{program.title}</h3>
-                  <p>{program.description}</p>
-                  <div className={styles.pillList}>
-                    {program.meta.map((item) => (
-                      <span key={item}>{item}</span>
-                    ))}
-                  </div>
-                  <div className={styles.detailList}>
-                    {program.tracks.map((track) => (
-                      <span key={track}>{track}</span>
-                    ))}
-                  </div>
-                </article>
+              {programs.map((program, index) => (
+                <Reveal delay={index * 0.06} key={program.slug} variant="scale-soft">
+                  <article className={styles.programCard}>
+                    <div className={styles.programImage}>
+                      <Image
+                        src={program.image.src}
+                        alt={program.image.alt}
+                        fill
+                        sizes="(max-width: 900px) 100vw, 50vw"
+                      />
+                    </div>
+                    <span className={styles.eyebrow}>{program.label}</span>
+                    <h3>{program.title}</h3>
+                    <p>{program.description}</p>
+                    <div className={styles.pillList}>
+                      {program.meta.map((item) => (
+                        <span key={item}>{item}</span>
+                      ))}
+                    </div>
+                    <div className={styles.detailList}>
+                      {program.tracks.map((track) => (
+                        <span key={track}>{track}</span>
+                      ))}
+                    </div>
+                  </article>
+                </Reveal>
               ))}
             </div>
           ) : null}
@@ -168,17 +183,22 @@ export function ContentPage({
             <div className={styles.subsection}>
               <h3 className={styles.subsectionTitle}>Canaux directs</h3>
               <div className={styles.gridThree}>
-                {contacts.map((contact) => (
-                  <article className={styles.contactCard} key={contact.label}>
-                    <span className={styles.eyebrow}>{contact.label}</span>
-                    <h3>{contact.value}</h3>
-                    <p>{contact.detail}</p>
-                    {contact.href && contact.actionLabel ? (
-                      <ActionLink className={styles.inlineAction} href={contact.href}>
-                        {contact.actionLabel}
-                      </ActionLink>
-                    ) : null}
-                  </article>
+                {contacts.map((contact, index) => (
+                  <Reveal delay={index * 0.06} key={contact.label} variant="scale-soft">
+                    <article className={styles.contactCard}>
+                      <span className={styles.eyebrow}>{contact.label}</span>
+                      <h3>{contact.value}</h3>
+                      <p>{contact.detail}</p>
+                      {contact.href && contact.actionLabel ? (
+                        <ActionLink
+                          className={styles.inlineAction}
+                          href={contact.href}
+                        >
+                          {contact.actionLabel}
+                        </ActionLink>
+                      ) : null}
+                    </article>
+                  </Reveal>
                 ))}
               </div>
             </div>
@@ -186,14 +206,16 @@ export function ContentPage({
         </section>
 
         <section className={styles.section}>
-          <div className={styles.ctaPanel}>
-            <span className={styles.eyebrow}>Prochaine étape</span>
-            <h2>{closingTitle}</h2>
-            <p>{closingText}</p>
-            <Link className={styles.secondaryButton} href="/contact">
-              Parler à l&apos;équipe Novalea
-            </Link>
-          </div>
+          <Reveal variant="scale-soft">
+            <div className={styles.ctaPanel}>
+              <span className={styles.eyebrow}>Prochaine étape</span>
+              <h2>{closingTitle}</h2>
+              <p>{closingText}</p>
+              <Link className={styles.secondaryButton} href="/contact">
+                Parler à l&apos;équipe Novalea
+              </Link>
+            </div>
+          </Reveal>
         </section>
       </main>
     </SiteShell>

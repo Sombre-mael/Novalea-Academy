@@ -1,6 +1,6 @@
 # Novalea Academy
 
-Plateforme vitrine de formation construite avec Next.js.
+Plateforme vitrine de formation construite avec Next.js, Motion et GSAP.
 
 ## Scripts utiles
 
@@ -22,6 +22,14 @@ Réglages recommandés :
 - Node version : `20`
 
 Netlify détectera automatiquement l'application Next.js et utilisera son runtime adapté.
+
+## Stack
+
+- Next.js App Router
+- React
+- Motion pour les animations React légères
+- GSAP pour les séquences d'introduction et le parallax
+- Netlify pour l'hébergement
 
 ## Structure
 

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description:
-    "Plateforme de formation moderne pour les langues, le numérique, l'entrepreneuriat et le mentorat.",
+    "Plateforme congolaise de formation pour les langues, le numérique, l'entrepreneuriat et le mentorat.",
   applicationName: siteName,
 };
 

@@ -10,6 +10,7 @@ import {
   siteTagline,
 } from "@/data/landing-content";
 
+import { MobileNavigation } from "./mobile-navigation";
 import styles from "./site-shell.module.css";
 
 type SiteShellProps = {
@@ -20,13 +21,8 @@ export function SiteShell({ children }: SiteShellProps) {
   return (
     <div className={styles.shell}>
       <div className={styles.background} aria-hidden="true">
-        <span className={`${styles.blob} ${styles.blobA}`} />
-        <span className={`${styles.blob} ${styles.blobB}`} />
-        <span className={`${styles.blob} ${styles.blobC}`} />
-        <span className={`${styles.particle} ${styles.particleOne}`} />
-        <span className={`${styles.particle} ${styles.particleTwo}`} />
-        <span className={`${styles.particle} ${styles.particleThree}`} />
-        <span className={`${styles.particle} ${styles.particleFour}`} />
+        <span className={styles.gridPattern} />
+        <span className={styles.lightWash} />
       </div>
 
       <div className={styles.surface}>
@@ -58,6 +54,8 @@ export function SiteShell({ children }: SiteShellProps) {
               Candidater
             </Link>
           </div>
+
+          <MobileNavigation />
         </header>
 
         {children}

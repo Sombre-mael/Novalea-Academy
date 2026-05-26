@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { ContentPage } from "@/components/content/content-page";
-import { contactRequestCards } from "@/data/landing-content";
+import { contactRequestCards, media } from "@/data/landing-content";
 
 export const metadata: Metadata = {
   title: "Mentorat",
@@ -39,7 +39,7 @@ export default function MentoratPage() {
       eyebrow="Mentorat"
       title="Un accompagnement humain, exigeant et orienté transformation"
       description="Le mentorat Novalea Academy complète la formation en apportant du recul, de la structure et un vrai soutien dans les moments décisifs."
-      image="https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=1200&q=80"
+      image={media.mentorship}
       overlayTitle="Des échanges utiles"
       overlayText="Objectifs clairs, séances ciblées et suivi concret pour transformer les intentions en avancées réelles."
       primaryCta={{ href: "/contact", label: "Demander un entretien" }}

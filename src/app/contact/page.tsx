@@ -5,6 +5,7 @@ import {
   contactChannels,
   contactRequestCards,
   gmailGeneralHref,
+  media,
 } from "@/data/landing-content";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export default function ContactPage() {
       eyebrow="Contact"
       title="Parlons de votre prochaine étape"
       description="Que vous cherchiez une formation, un mentorat ou un échange de partenariat, l'équipe Novalea Academy est là pour vous orienter avec sérieux."
-      image="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80"
+      image={media.admissions}
       overlayTitle="Admissions & orientation"
       overlayText="Nous répondons aux demandes d'information, aux candidatures et aux besoins d'accompagnement."
       primaryCta={{
